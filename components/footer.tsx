@@ -90,7 +90,7 @@ export function Footer() {
 
         <div className="border-t border-background/20 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-background/70 text-sm">
-            &copy; {currentYear} Textile Trade. All rights reserved.
+            &copy; {currentYear} QuickWitted Technologies Pvt. Ltd. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link href="/privacy-policy" className="text-background/70 hover:text-background transition-colors text-sm">

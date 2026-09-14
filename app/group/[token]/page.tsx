@@ -182,7 +182,7 @@ export default function GroupInvitePage() {
 
       {/* Bottom Footer */}
       <footer className="w-full text-center py-6 text-xs text-zinc-600 border-t border-zinc-900">
-        <p>&copy; {new Date().getFullYear()} Textile Trade. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} QuickWitted Technologies Pvt. Ltd. All rights reserved.</p>
       </footer>
     </div>
   )
