@@ -183,7 +183,7 @@ export default function BusinessProfilePage() {
 
       {/* Bottom Footer */}
       <footer className="w-full text-center py-6 text-xs text-zinc-600 border-t border-zinc-900">
-        <p>&copy; {new Date().getFullYear()} QuickWitted Technologies Pvt. Ltd. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Quick Witted Technologies Private Limited. All rights reserved.</p>
       </footer>
     </div>
   )
