@@ -3,9 +3,12 @@
     "apps": [],
     "details": [
       {
-        "appID": "YOUR_APPLE_TEAM_ID.com.textiletrade.in",
+        "appID": "2WWFS8A7MS.com.textiletrade.in",
         "paths": [
-          "/group/*"
+          "/group/*",
+          "/business/*",
+          "/p/*",
+          "/r/*"
         ]
       }
     ]
