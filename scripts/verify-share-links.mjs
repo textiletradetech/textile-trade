@@ -7,9 +7,23 @@
  *
  *   node scripts/verify-share-links.mjs
  *   node scripts/verify-share-links.mjs https://textile-trade-git-my-branch.vercel.app
+ *
+ * A Vercel preview with Deployment Protection turned on answers every request with a 302 to
+ * vercel.com/sso-api, so every check below fails for a reason that has nothing to do with the
+ * code. Pass the project's bypass token to get through it:
+ *
+ *   VERCEL_BYPASS=<secret> node scripts/verify-share-links.mjs https://<preview-url>
+ *
+ * The token is in Vercel under Settings -> Deployment Protection -> Protection Bypass for
+ * Automation. Note that the same wall blocks WhatsApp and Apple, so a protected preview can
+ * never show a working link preview however correct the code is.
  */
 
 const SITE = process.argv[2] || 'https://www.textiletrade.in'
+
+const headers = process.env.VERCEL_BYPASS
+	? { 'x-vercel-protection-bypass': process.env.VERCEL_BYPASS }
+	: {}
 
 // A real post that the API can render. If this one is ever deleted, swap in any live post url.
 const SAMPLE_POST =
@@ -25,7 +39,7 @@ function check(name, ok, detail) {
 async function main() {
 	// 1. The post share page is served from our origin, not redirected away from it.
 	try {
-		const res = await fetch(SITE + SAMPLE_POST, { redirect: 'manual' })
+		const res = await fetch(SITE + SAMPLE_POST, { redirect: 'manual', headers })
 		const body = res.ok ? await res.text() : ''
 		check(
 			'post share page returns 200',
@@ -46,7 +60,7 @@ async function main() {
 
 	// 2. Apple association file: real team id, the paths we link to, and the right content type.
 	try {
-		const res = await fetch(`${SITE}/.well-known/apple-app-site-association`)
+		const res = await fetch(`${SITE}/.well-known/apple-app-site-association`, { headers })
 		const type = res.headers.get('content-type') || ''
 		check(
 			'apple-app-site-association is application/json',
@@ -74,7 +88,7 @@ async function main() {
 	// 3. Android association file. Its fingerprint must be Play's APP SIGNING key, not the
 	//    upload key - this only checks the file is well formed, not which key it names.
 	try {
-		const res = await fetch(`${SITE}/.well-known/assetlinks.json`)
+		const res = await fetch(`${SITE}/.well-known/assetlinks.json`, { headers })
 		const links = await res.json()
 		const fp = links?.[0]?.target?.sha256_cert_fingerprints?.[0] ?? ''
 		check(
@@ -84,6 +98,14 @@ async function main() {
 		)
 	} catch (err) {
 		check('assetlinks.json parses', false, String(err))
+	}
+
+	if (results.every((r) => !r.ok) && !process.env.VERCEL_BYPASS) {
+		console.log(
+			'\nEverything failed. If this is a Vercel preview, check for a 302 to ' +
+			'vercel.com/sso-api - that is Deployment Protection, not your code. ' +
+			'Rerun with VERCEL_BYPASS=<secret>.',
+		)
 	}
 
 	const failed = results.filter((r) => !r.ok)
