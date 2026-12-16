@@ -1,109 +1,122 @@
+"use client"
+
 import Link from "next/link"
-import Image from "next/image"
+import { useRef } from "react"
+import { motion, useTransform } from "motion/react"
+import { useScrollProgress } from "@/components/motion/use-scroll-progress"
+import { Wordmark } from "@/components/brand/logo-mark"
+import { SocialLinks } from "@/components/social-links"
+import {
+  ADDRESS,
+  APP_STORE_URL,
+  LANGUAGES,
+  LEGAL_NAME,
+  PLAY_STORE_URL,
+  SUPPORT_EMAIL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_URL,
+} from "@/lib/site"
+
+const COLUMNS = [
+  {
+    title: "Platform",
+    links: [
+      { href: "/#features", label: "Features" },
+      { href: "/#sectors", label: "Sectors" },
+      { href: "/#milestones", label: "Milestones" },
+      { href: "/#hubs", label: "Textile map" },
+      { href: "/#faq", label: "FAQ" },
+    ],
+  },
+  {
+    title: "Get the app",
+    links: [
+      { href: APP_STORE_URL, label: "iOS", external: true },
+      { href: PLAY_STORE_URL, label: "Android", external: true },
+      { href: "/contact", label: "Contact" },
+      { href: WHATSAPP_URL, label: `WhatsApp ${WHATSAPP_DISPLAY}`, external: true },
+      { href: `mailto:${SUPPORT_EMAIL}`, label: SUPPORT_EMAIL, external: true },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/terms-of-service", label: "Terms of Service" },
+      { href: "/refund-policy", label: "Refund Policy" },
+      { href: "/deletion-policy", label: "Data Deletion" },
+    ],
+  },
+]
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
+  const ref = useRef<HTMLDivElement>(null)
+  const scrollYProgress = useScrollProgress(ref, ["start end", "end end"])
+  const fill = useTransform(scrollYProgress, [0.15, 0.95], ["inset(0 100% 0 0)", "inset(0 0% 0 0)"])
 
   return (
-    <footer className="bg-foreground text-background py-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <Image
-                src="/images/textile-trade-icon.png"
-                alt="Textile Trade"
-                width={40}
-                height={40}
-                className="rounded-lg"
-              />
-              <span className="text-xl font-bold">Textile Trade</span>
-            </Link>
-            <p className="text-background/70 text-sm">
-              The leading B2B marketplace for the textile industry. Connect, trade, and grow your business.
+    <footer className="relative overflow-hidden bg-ink-deep text-fog">
+      <div className="mx-auto max-w-[1200px] px-6 pt-24 md:px-10 md:pt-32">
+        <div className="grid gap-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+          <div className="flex flex-col gap-5">
+            <Wordmark />
+            <p className="max-w-[30ch] text-[14px] leading-relaxed text-haze">
+              India&apos;s B2B network for the whole textile supply chain. Free to join, 0% commission.
             </p>
+            <div>
+              <p className="text-[13px] font-medium text-fog">Connect with us</p>
+              <SocialLinks tone="ink" className="mt-3" />
+            </div>
           </div>
-
-          <div>
-            <h3 className="font-semibold mb-4">Company</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/#features" className="text-background/70 hover:text-background transition-colors text-sm">
-                  Features
-                </Link>
-              </li>
-              <li>
-                <Link href="/#how-it-works" className="text-background/70 hover:text-background transition-colors text-sm">
-                  How It Works
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-background/70 hover:text-background transition-colors text-sm">
-                  Contact Us
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-semibold mb-4">Legal</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/privacy-policy" className="text-background/70 hover:text-background transition-colors text-sm">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms-of-service" className="text-background/70 hover:text-background transition-colors text-sm">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link href="/refund-policy" className="text-background/70 hover:text-background transition-colors text-sm">
-                  Refund Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/deletion-policy" className="text-background/70 hover:text-background transition-colors text-sm">
-                  Data Deletion
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-semibold mb-4">Download</h3>
-            <ul className="space-y-2">
-              <li>
-                <a href="https://play.google.com/store/apps/details?id=com.textiletrade.in" target="_blank" rel="noopener noreferrer" className="text-background/70 hover:text-background transition-colors text-sm">
-                  Android App
-                </a>
-              </li>
-              <li>
-                <a href="https://apps.apple.com/in/app/textile-trade/id6764899520" target="_blank" rel="noopener noreferrer" className="text-background/70 hover:text-background transition-colors text-sm">
-                  iOS App
-                </a>
-              </li>
-            </ul>
-          </div>
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <h3 className="text-[13px] font-medium text-fog">{col.title}</h3>
+              <ul className="mt-5 flex flex-col gap-3">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    {"external" in link && link.external ? (
+                      <a
+                        href={link.href}
+                        target={link.href.startsWith("http") ? "_blank" : undefined}
+                        rel="noopener noreferrer"
+                        className="text-[14px] text-haze transition-colors duration-300 hover:text-fog"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link href={link.href} className="text-[14px] text-haze transition-colors duration-300 hover:text-fog">
+                        {link.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="border-t border-background/20 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-background/70 text-sm">
-            &copy; {currentYear} Quick Witted Technologies Private Limited. All rights reserved.
+        <div className="mt-20 flex flex-col gap-3 border-t border-white/[0.08] pt-8 text-[13px] text-haze md:flex-row md:items-center md:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} {LEGAL_NAME}
           </p>
-          <div className="flex gap-6">
-            <Link href="/privacy-policy" className="text-background/70 hover:text-background transition-colors text-sm">
-              Privacy
-            </Link>
-            <Link href="/terms-of-service" className="text-background/70 hover:text-background transition-colors text-sm">
-              Terms
-            </Link>
-            <Link href="/contact" className="text-background/70 hover:text-background transition-colors text-sm">
-              Support
-            </Link>
-          </div>
+          <p>{ADDRESS.join(", ")}</p>
+          <p>{LANGUAGES.join(" / ")}</p>
         </div>
+      </div>
+
+      <div ref={ref} aria-hidden className="relative mx-auto mt-10 max-w-[1400px] px-4 select-none">
+        <p
+          className="text-center text-[10.2vw] leading-[0.8] font-medium tracking-[-0.06em] [word-spacing:0.32em] whitespace-nowrap text-transparent xl:text-[156px]"
+          style={{ WebkitTextStroke: "1px rgb(255 255 255 / 0.14)" }}
+        >
+          TEXTILE TRADE
+        </p>
+        <motion.p
+          style={{ clipPath: fill }}
+          className="absolute inset-x-4 top-0 bg-gradient-to-b from-fog/90 to-fog/10 bg-clip-text text-center text-[10.2vw] leading-[0.8] font-medium tracking-[-0.06em] [word-spacing:0.32em] whitespace-nowrap text-transparent xl:text-[156px]"
+        >
+          TEXTILE TRADE
+        </motion.p>
       </div>
     </footer>
   )

@@ -1,82 +1,82 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import 'lenis/dist/lenis.css';
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.98 0.005 220);
-  --foreground: oklch(0.2 0.02 230);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 230);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.02 230);
-  --primary: oklch(0.65 0.15 220);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.01 220);
-  --secondary-foreground: oklch(0.3 0.02 230);
-  --muted: oklch(0.95 0.01 220);
-  --muted-foreground: oklch(0.5 0.02 230);
-  --accent: oklch(0.55 0.18 220);
-  --accent-foreground: oklch(1 0 0);
+  /* Brand palette: blue and white, from the app icon (#2CAAD9 on white).
+     "Ink" acts are a deep brand blue so white type stays readable (6.6:1); "paper" is white. */
+  --ink: oklch(0.47 0.12 237);
+  --ink-raised: oklch(0.52 0.12 236);
+  --ink-deep: oklch(0.36 0.095 242);
+  --fog: oklch(0.995 0.003 230);
+  --haze: oklch(0.9 0.035 230);
+
+  --paper: oklch(0.99 0.004 230);
+  --paper-raised: oklch(1 0 0);
+  --paper-sunk: oklch(0.965 0.014 230);
+  --graphite: oklch(0.26 0.05 248);
+  --mist: oklch(0.48 0.035 245);
+
+  --sky: oklch(0.7 0.125 232);
+  --sky-strong: oklch(0.55 0.13 240);
+  --sky-soft: oklch(0.88 0.065 225);
+
+  /* shadcn/ui variables, mapped onto the white (paper) theme */
+  --background: var(--paper);
+  --foreground: var(--graphite);
+  --card: var(--paper-raised);
+  --card-foreground: var(--graphite);
+  --popover: var(--paper-raised);
+  --popover-foreground: var(--graphite);
+  --primary: var(--graphite);
+  --primary-foreground: var(--fog);
+  --secondary: var(--paper-sunk);
+  --secondary-foreground: var(--graphite);
+  --muted: var(--paper-sunk);
+  --muted-foreground: var(--mist);
+  --accent: var(--paper-sunk);
+  --accent-foreground: var(--graphite);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.02 220);
-  --input: oklch(0.9 0.02 220);
-  --ring: oklch(0.65 0.15 220);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --border: oklch(0.26 0.05 248 / 0.1);
+  --input: oklch(0.26 0.05 248 / 0.14);
+  --ring: var(--sky);
+  --radius: 0.875rem;
+  --chart-1: var(--sky);
+  --chart-2: var(--sky-strong);
+  --chart-3: var(--mist);
+  --chart-4: var(--haze);
+  --chart-5: var(--graphite);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--graphite);
+  --sidebar-primary: var(--graphite);
+  --sidebar-primary-foreground: var(--fog);
+  --sidebar-accent: var(--paper-sunk);
+  --sidebar-accent-foreground: var(--graphite);
+  --sidebar-border: oklch(0.26 0.05 248 / 0.1);
+  --sidebar-ring: var(--sky);
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-deep: var(--ink-deep);
+  --color-fog: var(--fog);
+  --color-haze: var(--haze);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-graphite: var(--graphite);
+  --color-mist: var(--mist);
+  --color-sky: var(--sky);
+  --color-sky-strong: var(--sky-strong);
+  --color-sky-soft: var(--sky-soft);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -113,13 +113,163 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
   }
+  body {
+    @apply bg-paper text-graphite;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: oklch(0.7 0.125 232 / 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 3px;
+  }
+}
+
+/* Type scale. Large type runs light, the way watch houses set it. */
+@utility display-xl {
+  font-size: clamp(2.6rem, 6.2vw, 5.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 300;
+}
+@utility display-lg {
+  font-size: clamp(2.2rem, 4.6vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 300;
+}
+@utility display-md {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+}
+@utility lede {
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+@utility label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Double bezel: a machined outer tray holding the content plate. */
+@utility bezel {
+  padding: 6px;
+  border-radius: 28px;
+  background: oklch(0.22 0.02 250 / 0.035);
+  box-shadow: inset 0 0 0 1px oklch(0.22 0.02 250 / 0.07);
+}
+@utility bezel-ink {
+  padding: 6px;
+  border-radius: 28px;
+  background: oklch(1 0 0 / 0.03);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+}
+@utility bezel-core {
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.5),
+    0 1px 2px oklch(0.22 0.02 250 / 0.06),
+    0 12px 32px -12px oklch(0.3 0.04 250 / 0.14);
+}
+@utility bezel-core-ink {
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.08),
+    0 24px 48px -24px oklch(0 0 0 / 0.5);
+}
+
+/* Film grain, fixed and non-interactive so it never repaints on scroll. */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+/* Policy pages: typography for untouched legacy markup. Unlayered, so it wins over utilities. */
+.legal h2 {
+  margin: 3.5rem 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--graphite);
+  scroll-margin-top: 7rem;
+}
+.legal section:first-child h2 {
+  margin-top: 0;
+}
+.legal h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--graphite);
+}
+.legal p,
+.legal li {
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--mist);
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal li::marker {
+  color: var(--sky);
+}
+.legal strong {
+  font-weight: 500;
+  color: var(--graphite);
+}
+.legal a {
+  color: var(--sky-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

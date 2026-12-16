@@ -2,7 +2,15 @@
 
 import { useState, useEffect } from "react"
 import { useParams } from "next/navigation"
-import { Globe, User, Smartphone, Download, AlertCircle, ArrowLeft, MapPin, Tag } from "lucide-react"
+import { MapPin, Tag, User } from "@phosphor-icons/react"
+import {
+  DeeplinkActions,
+  DeeplinkAvatar,
+  DeeplinkDetail,
+  DeeplinkError,
+  DeeplinkShell,
+  DeeplinkSkeleton,
+} from "@/components/deeplink-shell"
 
 export default function BusinessProfilePage() {
   const params = useParams()
@@ -86,105 +94,38 @@ export default function BusinessProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-zinc-900 to-slate-950 flex flex-col justify-between items-center text-zinc-100 font-sans p-6">
-      
-      {/* Top Header */}
-      <header className="w-full max-w-4xl flex justify-between items-center py-4">
-        <a href="https://textiletrade.in" className="flex items-center gap-2 text-zinc-400 hover:text-white transition duration-200">
-          <ArrowLeft className="h-4 w-4" />
-          <span className="text-sm font-medium">textiletrade.in</span>
-        </a>
-      </header>
-
-      {/* Main Content Area */}
-      <main className="flex-grow flex items-center justify-center w-full py-12">
-        {loading ? (
-          <div className="flex flex-col items-center gap-4">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-400"></div>
-            <p className="text-sm text-zinc-400">Loading business details...</p>
-          </div>
-        ) : error ? (
-          <div className="bg-zinc-900/60 backdrop-blur-md border border-zinc-800 rounded-2xl p-8 max-w-md w-full text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-950/40 text-red-400 border border-red-800/30 mb-6">
-              <AlertCircle className="h-8 w-8" />
-            </div>
-            <h1 className="text-xl font-bold text-zinc-100 mb-2">Profile Invalid</h1>
-            <p className="text-sm text-zinc-400 mb-8 leading-relaxed">{error}</p>
-            <a
-              href="https://textiletrade.in"
-              className="w-full py-3 block bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700/60 font-medium rounded-xl transition duration-200"
-            >
-              Go to Textile Trade
-            </a>
-          </div>
-        ) : (
-          <div className="bg-zinc-900/60 backdrop-blur-md border border-zinc-800 rounded-2xl p-8 max-w-md w-full flex flex-col items-center">
-            {/* Avatar */}
-            {business.owner?.avatar ? (
-              <img
-                src={business.owner.avatar}
-                alt={business.business_name}
-                className="w-24 h-24 rounded-full object-cover border-2 border-cyan-500/20 mb-6"
-              />
-            ) : (
-              <div className="w-24 h-24 rounded-full bg-cyan-950/40 text-cyan-400 border border-cyan-800/30 flex items-center justify-center text-3xl font-bold mb-6">
-                {(business.business_name || "B").substring(0, 1).toUpperCase()}
-              </div>
-            )}
-
-            {/* Business Title */}
-            <h1 className="text-2xl font-bold text-zinc-100 text-center mb-2">{business.business_name}</h1>
-            
-            {/* Owner Name */}
-            {business.owner?.full_name && (
-              <div className="flex items-center gap-1.5 text-sm text-zinc-400 mb-4">
-                <User className="h-4 w-4 text-cyan-400" />
-                <span>Owned by {business.owner.full_name}</span>
-              </div>
-            )}
-
-            {/* Badges / Details */}
-            <div className="flex flex-col gap-2.5 mb-8 w-full">
+    <DeeplinkShell>
+      {loading ? (
+        <DeeplinkSkeleton label="Loading business details" />
+      ) : error ? (
+        <DeeplinkError title="Profile unavailable" message={error} />
+      ) : (
+        <div className="flex flex-col items-center text-center">
+          <DeeplinkAvatar
+            src={business.owner?.avatar}
+            alt={business.business_name}
+            fallback={(business.business_name || "B").substring(0, 1).toUpperCase()}
+          />
+          <h1 className="mt-6 text-[26px] leading-tight font-light tracking-[-0.025em]">{business.business_name}</h1>
+          {business.owner?.full_name && (
+            <p className="mt-2 flex items-center gap-1.5 text-[14px] text-haze">
+              <User className="size-4 text-sky-soft" />
+              Owned by {business.owner.full_name}
+            </p>
+          )}
+          {(business.business_type || business.owner?.location) && (
+            <div className="mt-8 flex w-full flex-col gap-2.5 text-left">
               {business.business_type && (
-                <div className="flex items-center gap-2.5 text-xs bg-zinc-800/40 text-zinc-300 px-3 py-2 rounded-xl border border-zinc-800/60">
-                  <Tag className="h-4 w-4 text-cyan-400 shrink-0" />
-                  <span>{business.business_type}</span>
-                </div>
+                <DeeplinkDetail icon={<Tag className="size-4" />}>{business.business_type}</DeeplinkDetail>
               )}
               {business.owner?.location && (
-                <div className="flex items-center gap-2.5 text-xs bg-zinc-800/40 text-zinc-300 px-3 py-2 rounded-xl border border-zinc-800/60">
-                  <MapPin className="h-4 w-4 text-cyan-400 shrink-0" />
-                  <span>{business.owner.location}</span>
-                </div>
+                <DeeplinkDetail icon={<MapPin className="size-4" />}>{business.owner.location}</DeeplinkDetail>
               )}
             </div>
-
-            {/* Action Buttons */}
-            <div className="w-full flex flex-col gap-3">
-              <button
-                onClick={handleOpenApp}
-                className="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold rounded-xl transition duration-200 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Smartphone className="h-5 w-5" />
-                <span>Open in App</span>
-              </button>
-
-              <button
-                onClick={handleDownloadApp}
-                className="w-full py-3 bg-zinc-800/70 hover:bg-zinc-700/70 text-zinc-200 border border-zinc-700/60 font-semibold rounded-xl transition duration-200 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Download className="h-5 w-5" />
-                <span>Download App</span>
-              </button>
-            </div>
-          </div>
-        )}
-      </main>
-
-      {/* Bottom Footer */}
-      <footer className="w-full text-center py-6 text-xs text-zinc-600 border-t border-zinc-900">
-        <p>&copy; {new Date().getFullYear()} Quick Witted Technologies Private Limited. All rights reserved.</p>
-      </footer>
-    </div>
+          )}
+          <DeeplinkActions onOpen={handleOpenApp} onDownload={handleDownloadApp} />
+        </div>
+      )}
+    </DeeplinkShell>
   )
 }

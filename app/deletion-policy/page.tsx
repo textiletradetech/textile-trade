@@ -1,7 +1,7 @@
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
+import { LegalLayout } from "@/components/legal-layout"
 import { Metadata } from "next"
 import Link from "next/link"
+import { ADDRESS, LEGAL_NAME, SUPPORT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Data Deletion Policy - Textile Trade",
@@ -10,21 +10,16 @@ export const metadata: Metadata = {
 
 export default function DeletionPolicyPage() {
   return (
-    <main className="min-h-screen">
-      <Header />
-      <div className="pt-24 pb-16">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h1 className="text-4xl font-bold text-foreground mb-2">Data Deletion Policy</h1>
-          <p className="text-muted-foreground mb-8">Last updated: April 12, 2026</p>
+    <LegalLayout title="Data Deletion Policy" updated="Last updated: December 16, 2026">
 
           <div className="prose prose-lg max-w-none">
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-foreground mb-4">1. Overview</h2>
               <p className="text-muted-foreground mb-4">
-                At Textile Trade, we respect your right to control your personal data. This policy explains how you can request the deletion of your account and personal information from our platform.
+                At Textile Trade, a free B2B app run by {LEGAL_NAME}, we respect your right to control your personal data. This policy explains how you can request the deletion of your account and personal information from our platform.
               </p>
               <p className="text-muted-foreground">
-                In accordance with data protection regulations and Google Play Store requirements, we provide clear mechanisms for users to delete their data.
+                In accordance with the Digital Personal Data Protection Act, 2023 and the app store requirements of Google Play and the Apple App Store, we provide clear mechanisms for users to delete their data.
               </p>
             </section>
 
@@ -33,30 +28,32 @@ export default function DeletionPolicyPage() {
               <p className="text-muted-foreground mb-4">You can request deletion of your data through the following methods:</p>
               
               <div className="bg-card border border-border rounded-lg p-6 mb-4">
+                {/* TODO(owner): confirm these in-app menu names and steps match the current app; the old text asked for a password, but the app logs in with a mobile number and one-time code. */}
                 <h3 className="text-xl font-medium text-foreground mb-3">Option 1: In-App Deletion</h3>
                 <ol className="list-decimal pl-6 text-muted-foreground space-y-2">
                   <li>Open the Textile Trade app</li>
                   <li>Go to Settings (gear icon)</li>
                   <li>Select &quot;Account Settings&quot;</li>
                   <li>Tap on &quot;Delete My Account&quot;</li>
-                  <li>Confirm your decision by entering your password</li>
+                  <li>Confirm your decision when the app asks you to</li>
                   <li>Your account and data will be scheduled for deletion</li>
                 </ol>
               </div>
 
               <div className="bg-card border border-border rounded-lg p-6 mb-4">
                 <h3 className="text-xl font-medium text-foreground mb-3">Option 2: Email Request</h3>
-                <p className="text-muted-foreground mb-3">Send an email to our data protection team:</p>
+                <p className="text-muted-foreground mb-3">Send an email or a WhatsApp message to our support team:</p>
                 <ul className="list-none text-muted-foreground space-y-2">
-                  <li><strong>Email:</strong> deletion@textiletrade.app</li>
+                  <li><strong>Email:</strong> <a href={`mailto:${SUPPORT_EMAIL}`} className="text-primary hover:underline">{SUPPORT_EMAIL}</a></li>
+                  <li><strong>WhatsApp:</strong> <a href={WHATSAPP_URL} className="text-primary hover:underline">{WHATSAPP_DISPLAY}</a></li>
                   <li><strong>Subject:</strong> Data Deletion Request</li>
                 </ul>
                 <p className="text-muted-foreground mt-3">
                   Include the following information in your email:
                 </p>
                 <ul className="list-disc pl-6 text-muted-foreground space-y-1 mt-2">
-                  <li>Your registered email address</li>
-                  <li>Your registered phone number</li>
+                  <li>Your registered mobile number</li>
+                  <li>Your registered email address (if you added one)</li>
                   <li>Business name (if applicable)</li>
                   <li>Reason for deletion (optional)</li>
                 </ul>
@@ -65,7 +62,7 @@ export default function DeletionPolicyPage() {
               <div className="bg-card border border-border rounded-lg p-6">
                 <h3 className="text-xl font-medium text-foreground mb-3">Option 3: Contact Form</h3>
                 <p className="text-muted-foreground">
-                  Visit our <Link href="/contact" className="text-primary hover:underline">Contact Page</Link> and submit a data deletion request through the form. Select &quot;Data Deletion&quot; as the subject.
+                  Visit our <Link href="/contact" className="text-primary hover:underline">Contact Page</Link> and submit a data deletion request through the form. Enter &quot;Data Deletion Request&quot; as the subject.
                 </p>
               </div>
             </section>
@@ -74,12 +71,12 @@ export default function DeletionPolicyPage() {
               <h2 className="text-2xl font-semibold text-foreground mb-4">3. What Data Will Be Deleted</h2>
               <p className="text-muted-foreground mb-4">Upon processing your deletion request, we will remove:</p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
-                <li><strong>Personal Information:</strong> Name, email, phone number, profile picture</li>
-                <li><strong>Business Information:</strong> Business name, GST number, business address, logo</li>
-                <li><strong>Account Data:</strong> Login credentials, preferences, settings</li>
-                <li><strong>Product Listings:</strong> All products you have listed on the platform</li>
-                <li><strong>Messages:</strong> Chat history and communications with other users</li>
-                <li><strong>Transaction History:</strong> Order records and payment information</li>
+                <li><strong>Personal Information:</strong> Name, mobile number, email address (if you added one), profile picture</li>
+                <li><strong>Business Information:</strong> Business name, GSTIN and Verified badge, business address or location, logo</li>
+                <li><strong>Account Data:</strong> Login details, language and other preferences, settings</li>
+                <li><strong>Posts and Uploads:</strong> Your feed posts and the catalogues, product photos, designs and other files you uploaded to your profile, chats and groups</li>
+                <li><strong>Messages:</strong> Your chat history, including images, PDFs and voice notes</li>
+                <li><strong>Connections:</strong> Your connections and group memberships</li>
                 <li><strong>Usage Data:</strong> App usage logs and analytics data linked to your account</li>
               </ul>
             </section>
@@ -90,7 +87,7 @@ export default function DeletionPolicyPage() {
                 Certain information may be retained even after account deletion for legal or legitimate business purposes:
               </p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
-                <li><strong>Transaction Records:</strong> Financial records required for tax and accounting purposes (retained for 7 years as per Indian law)</li>
+                <li><strong>Legal Records:</strong> Records that the law requires us to keep, for the period the law requires</li>
                 <li><strong>Legal Compliance:</strong> Information required to comply with legal obligations, resolve disputes, or enforce agreements</li>
                 <li><strong>Anonymized Data:</strong> Aggregated, non-identifiable data for analytics and service improvement</li>
                 <li><strong>Fraud Prevention:</strong> Records necessary to prevent fraud or abuse</li>
@@ -129,9 +126,8 @@ export default function DeletionPolicyPage() {
               <h2 className="text-2xl font-semibold text-foreground mb-4">6. Before You Delete</h2>
               <p className="text-muted-foreground mb-4">Please consider the following before requesting deletion:</p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
-                <li>Download any data or transaction records you may need for your records</li>
-                <li>Complete any pending orders or transactions</li>
-                <li>Withdraw any balance in your wallet</li>
+                <li>Save any catalogues, photos, chats or other files you may need, as they cannot be recovered afterwards</li>
+                <li>Settle any open deals with your business contacts directly, because Textile Trade does not hold payments or goods for you</li>
                 <li>Inform your business contacts about your departure from the platform</li>
                 <li>Account deletion is <strong>permanent and cannot be undone</strong></li>
               </ul>
@@ -142,10 +138,10 @@ export default function DeletionPolicyPage() {
               <p className="text-muted-foreground mb-4">Once your account is deleted:</p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2">
                 <li>You will no longer be able to access the Textile Trade app with your account</li>
-                <li>Your product listings will be removed from the marketplace</li>
+                <li>Your posts, catalogues and photos will be removed from the app</li>
                 <li>Other users will not be able to view your profile or contact you</li>
-                <li>You will lose access to your order history and messages</li>
-                <li>Any pending transactions may be cancelled</li>
+                <li>You will lose access to your messages and connections</li>
+                <li>Copies of messages or files you sent that other users already received or saved on their own devices are outside our control and may remain with them</li>
                 <li>You may create a new account in the future, but your old data cannot be recovered</li>
               </ul>
             </section>
@@ -155,12 +151,13 @@ export default function DeletionPolicyPage() {
               <p className="text-muted-foreground mb-4">
                 For questions about this policy or to request data deletion:
               </p>
+              {/* TODO(owner): LEGAL PLACEHOLDER. Grievance Officer name is not supplied; add it here and in the Privacy Policy and Terms of Service. */}
               <div className="bg-card border border-border rounded-lg p-6">
                 <ul className="list-none text-muted-foreground space-y-2">
-                  <li><strong>Data Deletion Email:</strong> deletion@textiletrade.app</li>
-                  <li><strong>Privacy Email:</strong> privacy@textiletrade.app</li>
-                  <li><strong>Support:</strong> support@textiletrade.app</li>
-                  <li><strong>Address:</strong> Textile Trade Pvt. Ltd., Surat, Gujarat, India</li>
+                  <li><strong>Email:</strong> <a href={`mailto:${SUPPORT_EMAIL}`} className="text-primary hover:underline">{SUPPORT_EMAIL}</a></li>
+                  <li><strong>WhatsApp:</strong> <a href={WHATSAPP_URL} className="text-primary hover:underline">{WHATSAPP_DISPLAY}</a></li>
+                  <li><strong>Grievance Officer:</strong> Grievance Officer, {LEGAL_NAME} (name in our <Link href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link>)</li>
+                  <li><strong>Address:</strong> {LEGAL_NAME}, {ADDRESS.join(", ")}</li>
                 </ul>
               </div>
             </section>
@@ -174,9 +171,6 @@ export default function DeletionPolicyPage() {
               </p>
             </section>
           </div>
-        </div>
-      </div>
-      <Footer />
-    </main>
+    </LegalLayout>
   )
 }

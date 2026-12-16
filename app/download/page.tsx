@@ -1,5 +1,9 @@
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import { LogoMark } from '@/components/brand/logo-mark';
+import { StoreBadges } from '@/components/brand/store-badges';
+import { SilkWeave } from '@/components/webgl/silk-weave';
 
 const IOS_STORE_URL = 'https://apps.apple.com/in/app/textile-trade/id6764899520';
 const ANDROID_STORE_URL = 'https://play.google.com/store/apps/details?id=com.textiletrade.in';
@@ -8,7 +12,7 @@ const ANDROID_STORE_URL = 'https://play.google.com/store/apps/details?id=com.tex
  * Smart download redirect page.
  * Server-side: reads User-Agent and instantly redirects to the
  * correct app store (App Store for iOS, Play Store for Android).
- * Desktop users see a beautiful download landing page.
+ * Desktop users see a download landing page with a QR code.
  */
 export default async function DownloadPage() {
   const headersList = await headers();
@@ -25,134 +29,42 @@ export default async function DownloadPage() {
     redirect(ANDROID_STORE_URL);
   }
 
-  // Desktop fallback — show a styled download page
+  // Desktop fallback
   return (
-    <main
-      style={{
-        minHeight: '100vh',
-        background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-        padding: '24px',
-        textAlign: 'center',
-      }}
-    >
-      {/* Logo / Icon */}
-      <div
-        style={{
-          width: 96,
-          height: 96,
-          borderRadius: 24,
-          background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          marginBottom: 32,
-          fontSize: 48,
-        }}
-      >
-        🧵
-      </div>
+    <main className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-ink-deep text-fog">
+      <SilkWeave calm={0.6} />
+      <header className="relative mx-auto flex w-full max-w-[1200px] items-center px-6 py-8 md:px-10">
+        <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Textile Trade home">
+          <LogoMark className="h-[18px]" />
+          <span className="text-[15px] font-medium tracking-[-0.01em]">Textile Trade</span>
+        </Link>
+      </header>
 
-      <h1
-        style={{
-          color: '#ffffff',
-          fontSize: 36,
-          fontWeight: 800,
-          margin: '0 0 12px',
-          letterSpacing: '-0.5px',
-        }}
-      >
-        Textile Trade
-      </h1>
+      <div className="relative mx-auto grid w-full max-w-[1200px] flex-1 items-center gap-16 px-6 pb-20 md:grid-cols-[1.2fr_1fr] md:px-10">
+        <div>
+          <h1 className="max-w-[16ch] display-lg">Get Textile Trade on your phone.</h1>
+          <p className="mt-6 max-w-[40ch] lede text-haze">
+            Free on Android and iOS. Scan the code with your phone camera and it opens the right store.
+          </p>
+          <StoreBadges tone="ink" className="mt-10" />
+        </div>
 
-      <p
-        style={{
-          color: '#94a3b8',
-          fontSize: 18,
-          margin: '0 0 48px',
-          maxWidth: 420,
-          lineHeight: 1.6,
-        }}
-      >
-        The best platform for textile business. Connect, trade, and grow with thousands of textile professionals.
-      </p>
-
-      {/* Download Buttons */}
-      <div
-        style={{
-          display: 'flex',
-          gap: 16,
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-        }}
-      >
-        {/* App Store */}
-        <a
-          href={IOS_STORE_URL}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            background: '#ffffff',
-            color: '#0f172a',
-            borderRadius: 16,
-            padding: '14px 24px',
-            textDecoration: 'none',
-            fontWeight: 700,
-            fontSize: 15,
-            transition: 'opacity 0.2s',
-          }}
-        >
-          <span style={{ fontSize: 28 }}>🍎</span>
-          <div style={{ textAlign: 'left' }}>
-            <div style={{ fontSize: 11, opacity: 0.6, fontWeight: 500 }}>Download on the</div>
-            <div style={{ fontSize: 16, fontWeight: 800 }}>App Store</div>
+        <div className="mx-auto w-full max-w-[320px]">
+          <div className="bezel-ink">
+            <div className="flex flex-col items-center gap-6 bg-ink p-8 bezel-core-ink">
+              <div className="rounded-2xl bg-fog p-4">
+                <img src="/qr-download.svg" alt="QR code linking to textiletrade.in/download" className="size-44" />
+              </div>
+              <p className="text-center text-[14px] text-haze">textiletrade.in/download</p>
+            </div>
           </div>
-        </a>
-
-        {/* Play Store */}
-        <a
-          href={ANDROID_STORE_URL}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            background: '#ffffff',
-            color: '#0f172a',
-            borderRadius: 16,
-            padding: '14px 24px',
-            textDecoration: 'none',
-            fontWeight: 700,
-            fontSize: 15,
-            transition: 'opacity 0.2s',
-          }}
-        >
-          <span style={{ fontSize: 28 }}>▶️</span>
-          <div style={{ textAlign: 'left' }}>
-            <div style={{ fontSize: 11, opacity: 0.6, fontWeight: 500 }}>Get it on</div>
-            <div style={{ fontSize: 16, fontWeight: 800 }}>Google Play</div>
-          </div>
-        </a>
+        </div>
       </div>
-
-      <p
-        style={{
-          color: '#475569',
-          fontSize: 13,
-          marginTop: 48,
-        }}
-      >
-        Available for iOS and Android • Free to download
-      </p>
     </main>
   );
 }
 
 export const metadata = {
-  title: 'Download Textile Trade',
-  description: 'Download the Textile Trade app — the best platform for textile business. Available on iOS and Android.',
+  title: 'Download',
+  description: 'Download the Textile Trade app for Android and iOS. Free to join, 0% commission.',
 };
