@@ -12,10 +12,10 @@ export const LANGUAGES = ["English", "हिंदी", "ગુજરાતી"]
 
 // shortcut: no official profiles found yet; fill in each href and the icon becomes a link.
 export const SOCIALS: readonly { name: "Instagram" | "Facebook" | "YouTube" | "LinkedIn"; href: string }[] = [
-  { name: "Instagram", href: "" },
-  { name: "Facebook", href: "" },
-  { name: "YouTube", href: "" },
-  { name: "LinkedIn", href: "" },
+  { name: "Instagram", href: "https://www.instagram.com/textiletradeofficial/" },
+  { name: "Facebook", href: "https://www.facebook.com/textiletradeofficial/" },
+  { name: "YouTube", href: "https://www.youtube.com/channel/UCvW2wbHhCUC7fvRpBRqZ61Q" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/textiletradeofficial/home/" },
 ]
 
 // The four links of the supply chain, fibre to finished garment. Used by the sector cards and the map.
