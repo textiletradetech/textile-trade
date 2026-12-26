@@ -6,10 +6,10 @@
 
 :root {
   /* Brand palette: blue and white, from the app icon (#2CAAD9 on white).
-     "Ink" acts are a deep brand blue so white type stays readable (6.6:1); "paper" is white. */
-  --ink: oklch(0.47 0.12 237);
-  --ink-raised: oklch(0.52 0.12 236);
-  --ink-deep: oklch(0.36 0.095 242);
+     --ink is the brand light blue; --ink-deep is a slightly deeper shade for footer/hover contrast. */
+  --ink: #2caad9;
+  --ink-raised: #3ab6e3;
+  --ink-deep: #1e8bb8;
   --fog: oklch(0.995 0.003 230);
   --haze: oklch(0.9 0.035 230);
 

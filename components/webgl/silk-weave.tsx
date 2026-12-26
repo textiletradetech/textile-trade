@@ -64,17 +64,17 @@ void main() {
   float spec = pow(max(folds, 0.0), 22.0);
   float sheen = pow(max(sin(field * 8.5 + 0.7), 0.0), 4.0);
 
-  // Brand blues (the logo's #2CAAD9 family), kept deep enough for white type on top.
-  vec3 deep = vec3(0.0, 0.255, 0.416);
-  vec3 ink = vec3(0.0, 0.384, 0.584);
-  vec3 sky = vec3(0.216, 0.671, 0.871);
-  vec3 fog = vec3(0.953, 0.961, 0.973);
+  // White silk background with subtle brand-blue (#2CAAD9) folds and weave threads.
+  vec3 base = vec3(0.976, 0.988, 0.996);
+  vec3 foldTint = vec3(0.925, 0.968, 0.988);
+  vec3 ink = vec3(0.173, 0.667, 0.851);
+  vec3 sky = vec3(0.369, 0.769, 0.910);
   float lift = 1.0 - uCalm * 0.55;
 
-  vec3 col = mix(deep, ink * 1.3, shade);
-  col += sky * sheen * 0.1 * lift;
-  col += mix(sky, fog, 0.55) * spec * 0.34 * lift;
-  col += sky * 0.1 * exp(-pd * pd * 3.0) * (1.0 - uCalm);
+  vec3 col = mix(foldTint, base, shade);
+  col = mix(col, sky, sheen * 0.08 * lift);
+  col = mix(col, vec3(1.0), spec * 0.35 * lift);
+  col = mix(col, sky, 0.07 * exp(-pd * pd * 3.0) * (1.0 - uCalm));
 
   // Weave, draped along the same folds so the threads follow the cloth.
   float cellPx = 13.0 * uDpr;
@@ -102,14 +102,12 @@ void main() {
   float pulse = colPick * warp * trail(py - g.y) + rowPick * weft * trail(px - g.x);
 
   float reveal = smoothstep(0.0, 0.35, uWeave * 1.5 - 0.25 - (fbm(p * 1.5 + 3.0) - 0.5) * 0.9 + p.y * 0.2);
-  col += sky * thread * 0.022 * shade * (1.0 - reveal);
-  col = mix(col, col * 0.62, reveal * 0.4);
-  col += sky * thread * 0.15 * reveal;
-  col += mix(sky, fog, 0.35) * node * beat * 0.9 * reveal;
-  col += mix(sky, fog, 0.2) * pulse * 0.9 * reveal;
+  col = mix(col, ink, thread * 0.04 * shade * (1.0 - reveal));
+  col = mix(col, ink, thread * 0.16 * reveal);
+  col = mix(col, ink, node * beat * 0.65 * reveal);
+  col = mix(col, sky, pulse * 0.65 * reveal);
 
-  col *= 1.0 - 0.38 * pow(length(uv - 0.5) * 1.25, 2.2);
-  col = mix(deep, col, uIntro);
+  col = mix(base, col, uIntro);
   gl_FragColor = vec4(col, 1.0);
 }
 `
@@ -243,7 +241,7 @@ export function SilkWeave({ className, weave, calm = 0 }: SilkWeaveProps) {
       className={cn("absolute inset-0 overflow-hidden", className)}
       style={{
         background:
-          "radial-gradient(120% 80% at 70% 20%, rgb(55 171 222 / 0.14), transparent 60%), radial-gradient(90% 70% at 10% 90%, rgb(55 171 222 / 0.06), transparent 60%), #00416a",
+          "radial-gradient(120% 80% at 70% 20%, rgb(44 170 217 / 0.08), transparent 60%), radial-gradient(90% 70% at 10% 90%, rgb(44 170 217 / 0.05), transparent 60%), #f9fcfe",
       }}
     >
       <canvas

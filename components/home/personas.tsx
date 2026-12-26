@@ -11,31 +11,38 @@ type Persona = {
 
 const PERSONAS: Persona[] = [
   {
-    name: "Mills and manufacturers",
+    name: "Manufacturers (Plant & Machinery)",
     needs: "Steady bulk demand, full machine capacity and buyers beyond the home market.",
-    delivers: "Direct exposure to wholesale distributors across the country, without building a large field sales team.",
+    delivers: "Direct exposure to wholesale distributors, traders and mill buyers across India, without a large field sales team.",
     image: { src: "/images/editorial/dye-house.webp", alt: "Lengths of dyed fabric hanging in a processing house" },
-    span: "md:col-span-4",
+    span: "md:col-span-3",
   },
   {
-    name: "Wholesalers and distributors",
+    name: "Wholesalers",
     needs: "Factory prices, fresh seasonal designs and retail buyers who pay on time.",
-    delivers: "Source straight from verified weaving and processing mills and skip the regional middlemen.",
+    delivers: "Source straight from verified weaving and processing mills and move bulk lots faster.",
+    span: "md:col-span-3",
+  },
+  {
+    name: "Traders",
+    needs: "Fast-moving grey and finished stock, transparent rates and reliable dispatch.",
+    delivers: "Compare mill offers across clusters, share catalogues in chat and close deals directly.",
+    image: { src: "/images/editorial/swatch-hands.webp", alt: "Hands inspecting folded textile fabric swatches" },
     span: "md:col-span-2",
   },
   {
-    name: "Retailers and boutiques",
+    name: "Retailers",
     needs: "New collections, small and medium lots, and delivery you can rely on.",
-    delivers: "Reach the original makers in Surat, Ahmedabad and Tirupur without the trip.",
+    delivers: "Reach the original makers in Surat, Ahmedabad and Tiruppur without the trip.",
     image: { src: "/images/editorial/sarees-shelf.webp", alt: "Folded silk sarees stacked on dark wooden shelves" },
     span: "md:col-span-2",
   },
   {
-    name: "Agents, aadhat and brokers",
+    name: "Agents, Aadhat & Brokers",
     needs: "A wider client list, dependable mills and fresh leads from bulk buyers.",
     delivers: "A dedicated profile type for bridging certified mills with buyers across India, built for long relationships.",
     image: { src: "/images/editorial/zari-macro.webp", alt: "Silver zari embroidery on deep navy silk" },
-    span: "md:col-span-4",
+    span: "md:col-span-2",
   },
 ]
 
@@ -45,7 +52,7 @@ export function Personas() {
       <div className="mx-auto max-w-[1200px] px-6 pt-24 pb-8 md:px-10 md:pt-40">
         <Reveal>
           <h2 id="personas-title" className="max-w-[16ch] display-lg">
-            One network, four kinds of business.
+            One network, five kinds of business.
           </h2>
         </Reveal>
 

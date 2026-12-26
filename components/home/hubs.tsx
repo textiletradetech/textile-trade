@@ -106,11 +106,11 @@ export function Hubs() {
   const detailKey = cluster?.name ?? `park-${park!.name}`
 
   return (
-    <section id="hubs" aria-labelledby="hubs-title" className="relative scroll-mt-24 overflow-hidden text-fog">
+    <section id="hubs" aria-labelledby="hubs-title" className="relative scroll-mt-24 overflow-hidden text-ink">
       <div className="fade-x py-10 md:py-14">
         <Marquee pauseOnHover className="[--duration:60s] [--gap:3.5rem]">
           {CLUSTERS.map((c) => (
-            <span key={c.name} className="text-[clamp(2.5rem,6vw,5.5rem)] font-extralight tracking-[-0.04em] text-fog/25">
+            <span key={c.name} className="text-[clamp(2.5rem,6vw,5.5rem)] font-extralight tracking-[-0.04em] text-ink/15">
               {c.name}
             </span>
           ))}
@@ -123,7 +123,7 @@ export function Hubs() {
             <h2 id="hubs-title" className="max-w-[14ch] display-lg">
               India&apos;s textile map, one tap apart.
             </h2>
-            <p className="mt-6 max-w-[44ch] lede text-haze">
+            <p className="mt-6 max-w-[44ch] lede text-mist">
               Major clusters by sector, and the seven PM MITRA parks being built to grow the trade. Search any of them from your phone.
             </p>
           </Reveal>
@@ -138,8 +138,8 @@ export function Hubs() {
                 className={cn(
                   "rounded-full px-4 py-2 text-[13px] transition-colors duration-500 ease-ui",
                   filter === c.key
-                    ? "bg-fog text-ink"
-                    : "text-haze shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] hover:text-fog",
+                    ? "bg-ink text-fog"
+                    : "text-graphite shadow-[inset_0_0_0_1px_rgb(44_170_217/0.25)] hover:text-ink",
                 )}
               >
                 {c.name}
@@ -159,10 +159,10 @@ export function Hubs() {
                 {cluster ? (
                   <>
                     <p className="text-[clamp(2rem,3.6vw,3rem)] font-light tracking-[-0.035em]">{cluster.name}</p>
-                    <p className="mt-2 text-[17px] text-sky-soft">{cluster.specialty}</p>
+                    <p className="mt-2 text-[17px] text-ink-deep">{cluster.specialty}</p>
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {cluster.sectors.map((k) => (
-                        <li key={k} className="rounded-full px-3 py-1 text-[12px] text-haze shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]">
+                        <li key={k} className="rounded-full px-3 py-1 text-[12px] text-mist shadow-[inset_0_0_0_1px_rgb(44_170_217/0.2)]">
                           {SECTORS.find((s) => s.key === k)!.name}
                         </li>
                       ))}
@@ -170,10 +170,10 @@ export function Hubs() {
                   </>
                 ) : (
                   <>
-                    <p className="text-[12px] tracking-[0.14em] text-sky-soft uppercase">PM MITRA park</p>
+                    <p className="text-[12px] tracking-[0.14em] text-ink-deep uppercase">PM MITRA park</p>
                     <p className="mt-2 text-[clamp(2rem,3.6vw,3rem)] font-light tracking-[-0.035em]">{park!.name}</p>
-                    <p className="mt-2 text-[17px] text-haze">{park!.state}</p>
-                    <p className="mt-2 text-[15px] text-sky-soft">{park!.status}</p>
+                    <p className="mt-2 text-[17px] text-mist">{park!.state}</p>
+                    <p className="mt-2 text-[15px] text-ink-deep">{park!.status}</p>
                   </>
                 )}
               </motion.div>
@@ -191,8 +191,8 @@ export function Hubs() {
                     className={cn(
                       "rounded-full px-4 py-2 text-[13px] transition-colors duration-500 ease-ui",
                       active.kind === "park" && active.i === i
-                        ? "bg-fog text-ink"
-                        : "text-haze shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] hover:text-fog",
+                        ? "bg-ink text-fog"
+                        : "text-graphite shadow-[inset_0_0_0_1px_rgb(44_170_217/0.25)] hover:text-ink",
                     )}
                   >
                     {p.name}, {p.state}
@@ -208,7 +208,7 @@ export function Hubs() {
                       onClick={() => pick({ kind: "cluster", i })}
                       className={cn(
                         "rounded-full px-4 py-2 text-[13px] transition-[color,opacity] duration-500 ease-ui",
-                        on ? "bg-fog text-ink" : "text-haze shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] hover:text-fog",
+                        on ? "bg-ink text-fog" : "text-graphite shadow-[inset_0_0_0_1px_rgb(44_170_217/0.25)] hover:text-ink",
                         !matches(p.sectors) && !on && "opacity-40",
                       )}
                     >
@@ -228,7 +228,7 @@ export function Hubs() {
           >
             <path
               d={INDIA_PATH}
-              className="fill-white/[0.07] stroke-white/40"
+              className="fill-ink/[0.06] stroke-ink/35"
               strokeWidth={1}
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
@@ -236,11 +236,11 @@ export function Hubs() {
 
             {ROUTES.map(([a, b], i) => (
               <g key={`${a}-${b}`}>
-                <path d={arc(a, b)} className="stroke-white/10" strokeWidth={1} fill="none" />
+                <path d={arc(a, b)} className="stroke-ink/15" strokeWidth={1} fill="none" />
                 {!reduce && (
                   <motion.path
                     d={arc(a, b)}
-                    className="stroke-sky-soft"
+                    className="stroke-ink"
                     strokeWidth={1.5}
                     fill="none"
                     strokeLinecap="round"
@@ -287,10 +287,10 @@ export function Hubs() {
                     d={`M ${p.x} ${p.y - s * 1.4} L ${p.x + s * 1.4} ${p.y} L ${p.x} ${p.y + s * 1.4} L ${p.x - s * 1.4} ${p.y} Z`}
                     fill="none"
                     strokeWidth={1.75}
-                    className={on ? "stroke-sky-soft" : "stroke-fog"}
+                    className={on ? "stroke-ink-deep" : "stroke-ink"}
                   />
                   {(parksOn || on) && (
-                    <text x={l.x} y={l.y} textAnchor={l.anchor} className="fill-sky-soft text-[17px]">
+                    <text x={l.x} y={l.y} textAnchor={l.anchor} className="fill-ink-deep text-[17px]">
                       {p.name}
                     </text>
                   )}
@@ -316,7 +316,7 @@ export function Hubs() {
                       cx={p.x}
                       cy={p.y}
                       fill="none"
-                      className="stroke-sky-soft"
+                      className="stroke-ink"
                       initial={{ r: 8, opacity: 0.9 }}
                       animate={{ r: 30, opacity: 0 }}
                       transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
@@ -328,13 +328,13 @@ export function Hubs() {
                     initial={false}
                     animate={{ r: on ? 8 : 4.5 }}
                     transition={{ duration: 0.5, ease: EASE_UI }}
-                    className={on ? "fill-sky-soft" : "fill-fog"}
+                    className={on ? "fill-ink-deep" : "fill-ink"}
                   />
                   <text
                     x={l.x}
                     y={l.y}
                     textAnchor={l.anchor}
-                    className={cn("text-[17px] transition-[fill] duration-500", on ? "fill-fog" : "fill-haze")}
+                    className={cn("text-[17px] transition-[fill] duration-500", on ? "fill-ink-deep" : "fill-graphite")}
                   >
                     {p.name}
                   </text>
@@ -343,16 +343,16 @@ export function Hubs() {
             })}
           </svg>
 
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-haze">
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-mist">
             <li className="flex items-center gap-2">
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                <circle cx="6" cy="6" r="4.5" className="fill-fog" />
+                <circle cx="6" cy="6" r="4.5" className="fill-ink" />
               </svg>
               Textile cluster
             </li>
             <li className="flex items-center gap-2">
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                <rect x="3" y="3" width="6" height="6" transform="rotate(45 6 6)" fill="none" strokeWidth="1.5" className="stroke-fog" />
+                <rect x="3" y="3" width="6" height="6" transform="rotate(45 6 6)" fill="none" strokeWidth="1.5" className="stroke-ink" />
               </svg>
               PM MITRA park (7 approved, 2023)
             </li>

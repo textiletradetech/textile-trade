@@ -17,7 +17,7 @@ import { DownloadCta } from "@/components/home/download-cta"
 export default function HomePage() {
   return (
     <HomeTone>
-      <Header tone="ink" />
+      <Header tone="paper" />
       <main>
         <Hero />
 

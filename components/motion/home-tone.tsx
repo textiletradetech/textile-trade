@@ -4,22 +4,16 @@ import { createContext, useContext, useEffect, useRef } from "react"
 import { motion, useMotionValue, useScroll, useTransform, type MotionValue } from "motion/react"
 import { ToneProvider } from "@/components/motion/tone"
 
-const INK = "#006295"
+const INK = "#f9fcfe"
 const PAPER = "#f9fcfe"
 
 const SeamContext = createContext<MotionValue<number>[] | null>(null)
 
-// The home page is a colour-block story: brand blue, then white, then brand blue again.
-// Each Seam drives one cross-fade; the fixed backdrop and the header both follow it.
+// White background throughout with brand-blue typography.
 export function HomeTone({ children }: { children: React.ReactNode }) {
-  const toPaper = useMotionValue(0)
+  const toPaper = useMotionValue(1)
   const toInk = useMotionValue(0)
-  const mix = useTransform(() => {
-    const v = Math.max(0, Math.min(1, toPaper.get() - toInk.get()))
-    // Smootherstep over the middle of the seam, so the in-between grey is brief.
-    const x = Math.max(0, Math.min(1, (v - 0.2) / 0.6))
-    return x * x * x * (x * (x * 6 - 15) + 10)
-  })
+  const mix = useMotionValue(1)
   const background = useTransform(mix, [0, 1], [INK, PAPER])
 
   return (
