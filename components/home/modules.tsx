@@ -59,7 +59,7 @@ export function Modules() {
 
   return (
     <section ref={ref} id="features" aria-labelledby="features-title" className="relative scroll-mt-24 text-graphite">
-      <div className="mx-auto max-w-[1200px] px-6 pt-24 md:px-10 md:pt-40">
+      <div className="mx-auto max-w-[1200px] px-6 pt-20 md:px-10 md:pt-28">
         <Reveal>
           <h2 id="features-title" className="max-w-[18ch] display-lg">
             Four tabs. The whole trade in your pocket.
@@ -118,7 +118,7 @@ function Block({
   const Icon = m.icon
 
   return (
-    <div ref={ref} data-snap-block className="flex min-h-[auto] flex-col justify-center py-16 md:min-h-[72vh] md:py-0">
+    <div ref={ref} data-snap-block className="flex min-h-[auto] flex-col justify-center py-16 md:min-h-[95vh] md:py-0">
       <div className="mb-10 md:hidden">
         <div className="mx-auto w-full max-w-[300px]">
           <Iphone screen={m.screen} />

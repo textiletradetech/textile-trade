@@ -14,7 +14,7 @@ const COPY: Record<
   yarn: {
     detail:
       "Spinning mills turn cotton, polyester, viscose, wool and jute into yarn, thread and zari, the first link of the chain. India is one of the world's largest cotton producers, with large spinning bases such as Bhilwara and Tamil Nadu, and most of its jute mills along the Hooghly near Kolkata.",
-    clusters: ["Ludhiana", "Bhilwara", "Kolkata"],
+    clusters: ["Surat", "Coimbatore", "Ludhiana", "Bhilwara", "Ahmedabad", "Kolkata"],
     fix: "Spinning mills and yarn dealers list under Yarns, Threads & Zari, from natural and man-made yarn to zari.",
     image: "/images/editorial/yarn-cones.webp",
     alt: "Rows of white yarn cones on racks receding down a spinning mill hall",
@@ -22,7 +22,7 @@ const COPY: Record<
   fabric: {
     detail:
       "Yarn becomes fabric on looms and knitting machines. Most of India's cloth comes off powerlooms in hubs like Surat, Bhiwandi and Ichalkaranji, while Tiruppur and Ludhiana knit the country's T-shirts and winter wear.",
-    clusters: ["Surat", "Ichalkaranji", "Tiruppur"],
+    clusters: ["Surat", "Bhiwandi", "Ichalkaranji", "Tiruppur", "Erode", "Ahmedabad", "Bhilwara", "Panipat"],
     fix: "Weaving units by loom type (rapier, airjet, waterjet, hand looms), knitting units, and grey and finished fabric traders.",
     image: "/images/editorial/loom-warp.webp",
     alt: "Warp threads stretching toward the reed of an industrial loom",
@@ -30,7 +30,7 @@ const COPY: Record<
   processing: {
     detail:
       "Grey fabric is dyed, printed and finished, then embroidered or embellished. Surat and Ahmedabad are among the country's largest processing centres, backed by a wide base of embroidery and digital printing units.",
-    clusters: ["Surat", "Ahmedabad", "Erode"],
+    clusters: ["Surat", "Ahmedabad", "Tiruppur", "Erode", "Jetpur", "Pali"],
     fix: "Dyeing, printing and digital printing mills under Processing House, plus embroidery and value addition units.",
     image: "/images/editorial/dye-house.webp",
     alt: "Lengths of freshly dyed multicolour fabric hanging in a dye house",
@@ -38,7 +38,7 @@ const COPY: Record<
   garments: {
     detail:
       "Fabric is cut and stitched into sarees, menswear, womenswear and home furnishings, then moves through wholesale markets to retail. Tiruppur leads knitwear, Delhi-NCR and Indore make readymade garments, and Kolkata is a centre for hosiery and innerwear.",
-    clusters: ["Tiruppur", "Delhi-NCR", "Indore", "Kolkata"],
+    clusters: ["Mumbai", "Bengaluru", "Tiruppur", "Delhi-NCR", "Kolkata", "Ludhiana", "Indore", "Jaipur"],
     fix: "Manufacturers, wholesalers and retailers across Men's Wear, Women's Wear, Home Textile & Furnishing and Technical Textile.",
     image: "/images/editorial/fabric-bolts.webp",
     alt: "Folded blue and grey fabric stacked on shelves in a wholesale store",
